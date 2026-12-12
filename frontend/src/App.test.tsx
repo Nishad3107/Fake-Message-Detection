@@ -12,11 +12,40 @@ describe('academic frontend', () => {
     vi.restoreAllMocks()
   })
 
-  it('renders the landing page and academic CTAs', () => {
+  it('renders the Tathya constellation homepage and academic CTAs', () => {
     render(<App />)
-    expect(screen.getByText(/Understand the signal/i)).toBeInTheDocument()
-    expect(screen.getAllByRole('button', { name: /Analyze a Message/i }).length).toBeGreaterThan(0)
-    expect(screen.getAllByText(/does not verify factual truth/i).length).toBeGreaterThan(0)
+    expect(screen.getByRole('heading', { name: /See the claim/i })).toBeInTheDocument()
+    expect(screen.getAllByText(/Evidence\. Context\. Clarity\./i).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('button', { name: /Analyze a claim/i }).length).toBeGreaterThan(0)
+    expect(screen.getByText(/not live verification/i)).toBeInTheDocument()
+    expect(screen.getAllByText(/Research workflow illustration/i).length).toBeGreaterThan(0)
+  })
+
+  it('navigates the hero CTA to the real analyzer route', () => {
+    render(<App />)
+    fireEvent.click(screen.getAllByRole('button', { name: /Analyze a claim/i })[1])
+    expect(window.location.hash).toBe('#analyze')
+    expect(screen.getByLabelText(/Social media post/i)).toBeInTheDocument()
+  })
+
+  it('shows honest implementation status for each modality', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /^Image/i }))
+    expect(screen.getAllByText(/Next research phase/i).length).toBeGreaterThan(0)
+    expect(screen.getByText(/Image understanding and OCR/i)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /^Text/i }))
+    expect(screen.getByText(/Implemented PHEME text classifier/i)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Open analyzer/i })).toBeInTheDocument()
+  })
+
+  it('provides keyboard-accessible modality buttons and a mobile timeline fallback', () => {
+    render(<App />)
+    const video = screen.getByRole('button', { name: /^Video/i })
+    expect(video).toHaveAttribute('aria-pressed', 'false')
+    fireEvent.keyDown(video, { key: 'Enter' })
+    fireEvent.click(video)
+    expect(video).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByLabelText(/Research workflow stages/i)).toBeInTheDocument()
   })
 
   it('validates analyzer input before calling the API', async () => {
