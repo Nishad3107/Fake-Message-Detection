@@ -35,7 +35,7 @@ describe('academic frontend', () => {
     expect(screen.getByText(/Image understanding and OCR/i)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /^Text/i }))
     expect(screen.getByText(/Implemented PHEME text classifier/i)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Open analyzer/i })).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: /Open analyzer/i }).length).toBeGreaterThan(0)
   })
 
   it('provides keyboard-accessible modality buttons and a mobile timeline fallback', () => {

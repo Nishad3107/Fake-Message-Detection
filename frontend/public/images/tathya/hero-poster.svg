@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Abstract Tathya evidence constellation poster">
+  <rect width="1600" height="900" fill="#231815"/>
+  <path d="M0 160C360 40 520 300 800 220s470-100 800 40M0 720c330-120 520 80 810-20s490-60 790 30" fill="none" stroke="#4A2E27" stroke-width="3"/>
+  <g fill="none" stroke="#A5BCD6" stroke-width="2" opacity=".8"><path d="M250 220C530 300 580 430 800 450S1060 300 1350 220"/><path d="M180 680C500 600 610 510 800 450s330 50 610 170"/><path d="M800 450v260"/></g>
+  <g fill="#A5BCD6"><circle cx="250" cy="220" r="10"/><circle cx="1350" cy="220" r="10"/><circle cx="180" cy="680" r="10"/><circle cx="1410" cy="620" r="10"/></g>
+  <circle cx="800" cy="450" r="120" fill="#4A2E27" stroke="#F5EFC6" stroke-width="3"/><circle cx="800" cy="450" r="88" fill="#231815" stroke="#A5BCD6" stroke-width="1" opacity=".9"/>
+  <path d="M800 380l45 44-45 96-45-96z" fill="#F5EFC6" opacity=".94"/>
+</svg>

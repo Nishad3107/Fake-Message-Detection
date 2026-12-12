@@ -249,6 +249,36 @@ make docker-up
 make docker-down
 ```
 
+## Tathya frontend workflow
+
+The frontend is branded **Tathya — Evidence. Context. Clarity.** and presents
+the research architecture as a premium editorial interface. The homepage uses
+an interactive evidence constellation on desktop, a simplified constellation
+on tablet, and a vertical research timeline on mobile. It uses local poster and
+SVG fallback assets under `frontend/public/images/tathya/`; no visual-generation
+service is required at runtime.
+
+The current implemented analysis path is PHEME text classification. Image/OCR,
+video, and URL/source-retrieval paths are visibly marked as next research phases
+or disabled. The frontend never presents illustrative evidence as live citation,
+and model probabilities are not factual truth probabilities. Research metrics
+are loaded from `frontend/src/data/research-results.json`.
+
+Run the frontend locally with:
+
+```bash
+cd frontend
+npm ci
+npm test -- --run
+npm run build
+npm run dev
+```
+
+See `docs/tathya-frontend-implementation.md`,
+`docs/tathya-visual-assets.md`, and `docs/higgsfield-generation-prompts.md` for
+the component map, asset provenance, and optional manual Higgsfield generation
+workflow. The supplied Tathya mark assets live in `frontend/public/brand/`.
+
 GitHub Actions runs the same backend, frontend, and repository quality gates on
 pushes and pull requests targeting `main`. See `docs/ci-and-quality-gates.md`.
 
