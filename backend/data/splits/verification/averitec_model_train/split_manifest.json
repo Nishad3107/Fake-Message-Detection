@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-11-18T19:43:52.445614+00:00",
+  "benchmark": "averitec",
+  "split_type": "group_safe_model_train_validation",
+  "source_path": "/Users/nishadtembhurnekar/Desktop/Fake-Message-Detection/backend/data/processed/verification/averitec/train.jsonl",
+  "total_source_records": 3067,
+  "total_overlap_groups": 1362,
+  "train_group_count": 780,
+  "validation_group_count": 582,
+  "train_record_count": 2439,
+  "validation_record_count": 628,
+  "validation_ratio_actual": 0.2048,
+  "train_labels": {
+    "Supported": 646,
+    "Refuted": 1371,
+    "Conflicting Evidence/Cherrypicking": 165,
+    "Not Enough Evidence": 257
+  },
+  "validation_labels": {
+    "Supported": 202,
+    "Refuted": 371,
+    "Conflicting Evidence/Cherrypicking": 30,
+    "Not Enough Evidence": 25
+  },
+  "leakage_verification": {
+    "claim_overlap": 0,
+    "url_overlap": 0,
+    "evidence_text_overlap": 0,
+    "evidence_document_overlap": 0,
+    "status": "PASSED_ZERO_LEAKAGE"
+  },
+  "artifacts": {
+    "train_file": "/Users/nishadtembhurnekar/Desktop/Fake-Message-Detection/backend/data/splits/verification/averitec_model_train/train.jsonl",
+    "train_sha256": "137166a1094dc6dab8ea8f89e4a662e7b210582a1c61c77e2313f64e33fdd09e",
+    "validation_file": "/Users/nishadtembhurnekar/Desktop/Fake-Message-Detection/backend/data/splits/verification/averitec_model_train/validation.jsonl",
+    "validation_sha256": "772cb3345bc45f52052268b61fb6a102551b5385b7ab72c1b7b1e0ee9ba70e1b"
+  },
+  "license": "CC-BY-NC-4.0",
+  "official_dev_untouched": true
+}

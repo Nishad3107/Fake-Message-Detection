@@ -1,0 +1,103 @@
+{
+  "benchmark_status": "BLOCKED_BY_STORAGE_CAPACITY",
+  "research_validity": "DEVELOPMENT_ONLY_NOT_RUN",
+  "benchmark": "averitec",
+  "corpus_mode": "official_development_knowledge_store",
+  "dataset_provenance": {
+    "repository": "chenxwh/AVeriTeC",
+    "revision": "74b0b0fa7357e5bbddf83e087a9feed082d8d4",
+    "license": "CC-BY-NC-4.0",
+    "archive_member_path": "data_store/knowledge_store/dev_knowledge_store.zip",
+    "official_sha256": "021e258cd6fb5fe6d627a4667d663e95c184c966939c15124df9206142fc2212",
+    "archive_sha256_verified": true
+  },
+  "external_paths": {
+    "mount": "/Volumes/SandDisk",
+    "archive": "/Volumes/SandDisk/averitec/dev_knowledge_store.zip",
+    "requested_extraction": "/Volumes/SandDisk/averitec/dev_knowledge_store_extracted",
+    "preexisting_source_directory": "/Volumes/SandDisk/averitec/dev_knowledge_store",
+    "preexisting_processed_corpus": "/Volumes/SandDisk/averitec/processed_dev_corpus",
+    "bm25_index": "/Volumes/SandDisk/averitec/averitec_dev_bm25.sqlite"
+  },
+  "archive_inspection": {
+    "file_size_bytes": 11537899362,
+    "compressed_size_bytes": 11537812482,
+    "uncompressed_size_bytes": 36550657230,
+    "member_count": 501,
+    "json_file_count": 500,
+    "top_level_directory": "output_dev/",
+    "unsafe_path_count": 0,
+    "symlink_count": 0,
+    "mime_type": "application/zip"
+  },
+  "storage_safety": {
+    "free_space_observed_gib_approx": 23,
+    "minimum_required_free_space_gib": 45,
+    "extraction_allowed": false,
+    "extraction_completed": false,
+    "index_created": false
+  },
+  "corpus_statistics": {
+    "document_count": null,
+    "evidence_document_count": null,
+    "chunk_count": null,
+    "duplicate_documents_removed": null,
+    "missing_evidence_count": null,
+    "note": "Not measured in this run because extraction and current-corpus validation were blocked by storage capacity."
+  },
+  "retrieval_configuration": {
+    "query_source": "prepared AVeriTeC development claims",
+    "claims_path": "backend/data/processed/verification/averitec/dev.jsonl",
+    "query_fields": ["claim", "extracted_entities", "location", "claim_date", "fact_check_questions"],
+    "excluded_fields": ["label", "justification"],
+    "ranking": "SQLite FTS5 bm25(chunks)",
+    "top_k": 10,
+    "query_operator": "OR over quoted tokens",
+    "gold_matching": ["canonical URL", "normalized evidence text"],
+    "live_retrieval": false
+  },
+  "metrics": {
+    "recall_at_1": null,
+    "recall_at_3": null,
+    "recall_at_5": null,
+    "recall_at_10": null,
+    "mrr": null,
+    "evidence_hit_rate": null,
+    "gold_evidence_coverage": null,
+    "by_language": null,
+    "by_source_category": null,
+    "note": "No metrics are reported because the benchmark was not executed."
+  },
+  "runtime": {
+    "extraction_seconds": null,
+    "indexing_seconds": null,
+    "evaluation_seconds": null
+  },
+  "limitations": [
+    "SandDisk had approximately 23 GiB free, below the mandatory 45 GiB extraction threshold.",
+    "The existing external corpus directories were not treated as a newly verified extraction of the current archive.",
+    "No independent retrieval evaluation is valid until the current archive is safely extracted and indexed.",
+    "Results must not be described as official AVeriTeC leaderboard performance.",
+    "Retrieval does not establish factual truth without separate entailment, provenance, temporal, and human-review checks."
+  ],
+  "license_notes": [
+    "AVeriTeC development knowledge store is CC-BY-NC-4.0.",
+    "Keep the archive, extracted corpus, and SQLite index on external storage and out of Git.",
+    "Review redistribution and commercial-use restrictions before publication or deployment."
+  ],
+  "missing_manual_work": [
+    "Provide at least 45 GiB free on SandDisk or another approved external volume.",
+    "Re-run hash and ZIP safety checks after storage changes.",
+    "Approve the external offline corpus build before creating the index."
+  ],
+  "repository_changes": {
+    "backend_runtime_code_changed": false,
+    "models_changed": false,
+    "datasets_changed": false,
+    "frontend_metrics_changed": false,
+    "reports_added": [
+      "docs/averitec-external-retrieval-results.md",
+      "backend/data/reports/verification/averitec_external_retrieval_summary.json"
+    ]
+  }
+}
