@@ -29,7 +29,21 @@ make backend
 make frontend
 ```
 
-Open http://localhost:5173. The app includes an overview landing page, analyzer, SQLite-backed dashboard, and methodology page. The backend loads the frozen model artifact from `backend/models/`; it does not train during application startup.
+Open http://localhost:5173. The Tathya frontend includes an interactive evidence-constellation overview, text analyzer, SQLite-backed history dashboard, methodology/results views, and a Research & Ethics page. The backend loads the frozen model artifact from `backend/models/`; it does not train during application startup. The hero is a research-workflow illustration: it does not show live evidence or source URLs.
+
+Frontend verification workflow:
+
+```bash
+cd frontend
+npm test -- --run
+npm run build
+```
+
+The current release uses supplied Tathya logo assets and project-authored SVG
+fallback artwork. Higgsfield generation is not required at runtime; the connected
+workspace currently rejects generation on its free plan. See
+`docs/tathya-visual-assets.md` and `docs/higgsfield-generation-prompts.md` for
+the manual asset-generation step.
 
 ## Docker
 

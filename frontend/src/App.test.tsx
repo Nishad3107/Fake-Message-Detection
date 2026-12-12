@@ -91,6 +91,14 @@ describe('academic frontend', () => {
     expect(screen.getByText(/true → unverified/i)).toBeInTheDocument()
   })
 
+  it('renders the dedicated research and ethics page', () => {
+    window.location.hash = '#ethics'
+    render(<App />)
+    expect(screen.getByRole('heading', { name: /Responsible analysis starts/i })).toBeInTheDocument()
+    expect(screen.getByText(/not a truth machine/i)).toBeInTheDocument()
+    expect(screen.getByText(/HinFakeNews remains blocked/i)).toBeInTheDocument()
+  })
+
   it('renders an empty history state from the history API', async () => {
     window.location.hash = '#dashboard'
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ items: [], summary: { total_analyses: 0, true: 0, false: 0, unverified: 0, low_confidence: 0, average_confidence: 0 } }) }))

@@ -2,8 +2,9 @@
 
 Audit/build date: 2026-12-13
 
-Higgsfield was not available as an exposed connector in this session, so the
-frontend uses lightweight local SVG fallback assets. No stock images, external
+Higgsfield was exposed in this session, but generation was rejected by the
+workspace plan (`Requires basic plan or higher`). The frontend therefore uses
+lightweight local SVG fallback assets. No stock images, external
 news screenshots, real-person likenesses, copyrighted logos, fake citations, or
 runtime API calls were added. The SVGs are authored project artwork and may be
 replaced by manually generated Higgsfield assets later.
@@ -30,4 +31,9 @@ Higgsfield export should include a web poster, a short muted loop, a mobile-safe
 crop, and a compressed delivery file. The visual must remain abstract/editorial
 and must not add readable generated claims, source URLs, invented metrics, or
 news-brand marks.
+
+Manual step still required: enable a Higgsfield plan with image/video generation
+access, generate the prompt-pack assets, review them for provenance and visual
+accuracy, then copy approved exports into `frontend/public/media/tathya/` or
+`frontend/public/images/tathya/` and update this manifest with hashes.
 

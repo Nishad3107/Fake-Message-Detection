@@ -254,3 +254,24 @@ body { margin: 0; }
   .tathya-reduced-motion-only { display: block; }
   .tathya-constellation, .tathya-constellation-meta, .tathya-stage-copy, .tathya-mobile-timeline, .tathya-modalities, .tathya-modality-status { display: none; }
 }
+
+/* Research & ethics route */
+.tathya-scroll-progress { height: 2px; margin-top: .7rem; overflow: hidden; background: rgba(165,188,214,.16); }
+.tathya-scroll-progress span { display: block; width: 100%; height: 100%; background: #a5bcd6; transform-origin: left; }
+.tathya-ethics-hero { display: grid; grid-template-columns: .8fr 1.2fr; gap: 2rem; align-items: center; margin-top: 4rem; border-radius: 1.3rem; background: #231815; padding: 1.4rem; color: #f5efc6; }
+.tathya-ethics-hero h2 { margin-top: .8rem; font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(2rem, 4vw, 3.6rem); font-weight: 400; line-height: 1; }
+.tathya-ethics-hero p:not(.tathya-eyebrow) { margin-top: 1rem; color: rgba(245,239,198,.7); font-size: .8rem; line-height: 1.7; }
+.tathya-ethics-hero img { width: 100%; border-radius: 1rem; }
+.tathya-ethics-topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 2rem; }
+.tathya-ethics-topic-grid article { border-top: 2px solid #4d0e12; background: #fffaf0; padding: 1rem; }
+.tathya-ethics-topic-grid span { color: #4d0e12; font-size: .65rem; font-weight: 700; letter-spacing: .12em; }
+.tathya-ethics-topic-grid h2 { margin-top: 1.5rem; font-family: 'DM Serif Display', Georgia, serif; font-size: 1.5rem; font-weight: 400; }
+.tathya-ethics-topic-grid p { margin-top: .6rem; color: rgba(74,46,39,.7); font-size: .75rem; line-height: 1.65; }
+.tathya-ethics-icon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-top: 2rem; }
+.tathya-ethics-icon-grid article { border: 1px solid rgba(74,46,39,.14); border-radius: 1rem; padding: 1rem; }
+.tathya-ethics-icon-grid svg { color: #4d0e12; }
+.tathya-ethics-icon-grid h2 { margin-top: 1rem; font-family: 'DM Serif Display', Georgia, serif; font-size: 1.3rem; font-weight: 400; }
+.tathya-ethics-icon-grid p { margin-top: .4rem; color: rgba(74,46,39,.68); font-size: .72rem; line-height: 1.6; }
+@media (max-width: 640px) {
+  .tathya-ethics-hero, .tathya-ethics-topic-grid, .tathya-ethics-icon-grid { grid-template-columns: 1fr; }
+}

@@ -1,7 +1,8 @@
 # Higgsfield Generation Prompt Pack
 
-Higgsfield access was unavailable in the current session. These prompts are
-ready for manual generation and are intentionally free of personal names,
+Higgsfield generation was attempted through the connected tools but rejected by
+the current free-plan workspace. These prompts are ready for manual generation
+and are intentionally free of personal names,
 copyrighted brands, fake citations, and invented statistics. Do not add API
 keys to the repository.
 
